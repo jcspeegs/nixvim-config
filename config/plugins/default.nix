@@ -6,5 +6,7 @@
     ./telescope.nix
     ./statusline.nix
     ./which-key.nix
+    ./formatting.nix
+    ./linting.nix
   ];
 }

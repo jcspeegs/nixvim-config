@@ -13,14 +13,30 @@
 | Category | Plugin / Option | Why |
 |---|---|---|
 | 🎨 Colorscheme | [`gruvbox.nvim`](https://github.com/ellisonleao/gruvbox.nvim) | Warm, retro, easy on the eyes |
-| 🧠 LSP | `nil_ls` (Nix), `lua_ls` (Lua) | Diagnostics + inlay hints out of the box |
+| 🧠 LSP | see language table below | Diagnostics + inlay hints out of the box |
 | ⚡ Completion | [`blink.cmp`](https://github.com/Saghen/blink.cmp) | Fast, modern, batteries-included |
 | 🌳 Syntax | [`nvim-treesitter`](https://github.com/nvim-treesitter/nvim-treesitter) | Highlighting + indent, grammars installed via Nix (no `:TSInstall` needed) |
 | 🔭 Fuzzy finding | [`telescope.nvim`](https://github.com/nvim-telescope/telescope.nvim) | Files, grep, buffers |
 | 📊 Statusline | [`lualine.nvim`](https://github.com/nvim-lualine/lualine.nvim) | Clean, informative bottom bar |
 | 🗝️ Discoverability | [`which-key.nvim`](https://github.com/folke/which-key.nvim) | Press `<leader>` and pause — it tells you what's next |
+| 🎯 Formatting | [`conform.nvim`](https://github.com/stevearc/conform.nvim) | Format-on-save, per filetype |
+| 🚨 Linting | [`nvim-lint`](https://github.com/mfussenegger/nvim-lint) | Async linters, per filetype |
 
 Every one of these is ~5 lines of Nix. See [`config/`](./config) — one file per concern, no giant `init.lua` to spelunk through.
+
+### 🌐 Language IDE support
+
+| Language | LSP | Format on save | Lint |
+|---|---|---|---|
+| ❄️ Nix | `nil_ls` | — | — |
+| 🌙 Lua | `lua_ls` | — | — |
+| 🐍 Python | `pyright` + `ruff` | `ruff_format` | (covered by `ruff` LSP) |
+| 🐚 Bash | `bashls` | `shfmt` | `shellcheck` |
+| 🐠 Fish | `fish_lsp` | `fish_indent` | — |
+| 📄 YAML | `yamlls` | `yamlfmt` | `yamllint` |
+| 📝 Markdown | `marksman` | `prettier` | `markdownlint` |
+
+All the formatter/linter CLI binaries (`shfmt`, `shellcheck`, `ruff`, `yamlfmt`, `yamllint`, `prettier`, `markdownlint-cli`, `fish`) are pulled in via `extraPackages` in [`config/plugins/formatting.nix`](./config/plugins/formatting.nix) and [`config/plugins/linting.nix`](./config/plugins/linting.nix) — nothing to install on your system, Nix provides them.
 
 ---
 
@@ -156,15 +172,21 @@ config/
 
 ### Example: add a language server
 
-```nix
-# config/plugins/lsp.nix
-{
-  lsp.servers = {
-    nil_ls.enable = true;
-    lua_ls.enable = true;
-    pyright.enable = true;   # 🐍 add Python support
-  };
-}
+```diff
+ # config/plugins/lsp.nix
+ {
+   lsp.servers = {
+     nil_ls.enable = true;
+     lua_ls.enable = true;
+     pyright.enable = true;
+     ruff.enable = true;
+     bashls.enable = true;
+     fish_lsp.enable = true;
+     yamlls.enable = true;
+     marksman.enable = true;
++    rust_analyzer.enable = true;   # 🦀 add Rust support
+   };
+ }
 ```
 
 ### Example: add a new keymap

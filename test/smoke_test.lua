@@ -42,6 +42,31 @@ check("lualine loads", function()
   require("lualine")
 end)
 
+check("conform loads", function()
+  require("conform")
+end)
+
+check("nvim-lint loads", function()
+  require("lint")
+end)
+
+local expected_servers = {
+  "nil_ls",
+  "lua_ls",
+  "pyright",
+  "ruff",
+  "bashls",
+  "fish_lsp",
+  "yamlls",
+  "marksman",
+}
+
+for _, name in ipairs(expected_servers) do
+  check("lsp server enabled: " .. name, function()
+    assert(vim.lsp.is_enabled(name), name .. " is not enabled")
+  end)
+end
+
 if failed then
   vim.cmd("cquit 1")
 else
