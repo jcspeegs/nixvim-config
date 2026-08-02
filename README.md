@@ -240,10 +240,20 @@ Leader is `<space>`. Hit it and wait a beat — `which-key` will pop up a cheat 
 |---|---|
 | `<leader>w` | 💾 Save file |
 | `<leader>q` | 🚪 Quit |
+| `<leader>/` | 🔇 Clear search highlight |
+| `<leader>p` | 🔢 Toggle line numbers |
 | `<leader>ff` | 🔭 Find files |
 | `<leader>fg` | 🔍 Live grep |
 | `<leader>fb` | 📑 List buffers |
 | `<C-h>` / `<C-j>` / `<C-k>` / `<C-l>` | 🧭 Move between windows |
+| `<leader>h` / `<leader>j` / `<leader>k` / `<leader>l` | 🧭 Move between windows (alternate) |
+| `<leader>J` / `<leader>K` (normal) | 📦 Move current line down/up |
+| `J` / `K` (visual) | 📦 Move selection down/up |
+| `<C-j>` / `<C-k>` (insert) | 📦 Move current line down/up |
+| `n` / `N` | 🎯 Next/prev search result, kept centered |
+| `Y` | 📋 Yank to end of line |
+
+Also ported from the old vimrc: insert-mode undo breakpoints on `,` `.` `!` `?` `(` (so `u` undoes roughly one clause at a time instead of an entire typing burst), and `j`/`k` add a jumplist entry when moving with a count greater than 5 (so `<C-o>` jumps back to where you were before a big `10j`/`10k` hop).
 
 ---
 
